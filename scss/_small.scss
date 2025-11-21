@@ -1,0 +1,215 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS.  */
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
+/*  Apply a natural box layout model to all elements  */
+* {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+} // end all elements
+
+/* --------------------------- BODY --------------------------- */
+body {
+  font-family: $defaultFont;
+  font-weight: $lightWeight;
+  min-width: 320px;
+}
+body {
+  background: none !important;
+  background-color: white; // or whatever color you want
+}
+
+/* --------------------------- HEADER --------------------------- */
+#headerWrapper {
+background-color:rgb(240, 240, 240);
+}
+header {
+  display: grid;
+  // Reserve an explicit column for the logo, a flexible center for content, and a small column for the button
+  grid-template-columns: 275px 1fr 44px;
+  column-gap: $gutter;
+  align-items: center; //vertically
+  padding: 0.5rem $gutter;
+  span {
+    font-size: 1.6rem;
+    font-weight: $lightWeight;
+    color: $primaryColor;
+  }
+} // end header
+
+/* ensure logo fits its grid cell */
+header > img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* push the nav to the right side of the header */
+#primaryNav {
+  margin-left: auto;
+}
+
+/* --------------------------- NAVIGATION STUFF GOES HERE --------------------------- */
+#primaryNav button::before {
+  content: "\2630";
+}
+
+//Style the button
+#primaryNav button {
+  border: block;
+  background: none;
+  font-size: 2rem;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  color: black;
+  
+
+  //cursor: pointer;
+}
+
+/* ensure the button sits in the rightmost grid column and above content */
+#primaryNav { justify-self: end; }
+#primaryNav > button { z-index: 20; }
+
+/* shift hamburger toward the viewport edge (overrides header padding) */
+#primaryNav > button {
+  margin-right: -$gutter;
+}
+
+#primaryNav ul {
+  position: absolute;
+  right: $gutter;
+  width: 200px;
+  list-style-type: none;
+  margin: 0;
+  text-align: center;
+  
+
+  display: none;
+  li a {
+    color: #282828;
+    display: block;
+    padding: 0.75rem $gutter;
+    text-decoration: none;
+  }
+  li.active a {
+    background-color:rgb(66, 62, 62);
+    color: white;
+    font-weight: $normalWeight;
+    border-radius: 19px;
+  }
+} // End of unordered list.
+
+//CSS for the open class.
+#primaryNav button.open::before {
+  content: "\2715";
+}
+
+// Ensure the unordered list becomes visible on small screens when the
+// `.open` class is toggled by JavaScript.
+#primaryNav ul.open {
+  display: block;
+  border: none;                      // optional: remove black border
+  background-color: rgb(218, 216, 216); // <-- fills the box with color
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); // optional: subtle shadow
+  border-radius: 8px;                // optional: rounded corners
+}
+
+/* --------------------------- MAIN --------------------------- */
+main {
+  h1 {
+    padding: 1rem $gutter.5rem $gutter;
+    font-size: 1.5rem;
+    color: $pColor;
+    font-weight: $lightWeight;
+  }
+  p {
+    padding: 0.5rem $gutter;
+    color: black;
+    line-height: $leading;
+    
+  }
+  pp {
+    font-weight: bold;
+  }
+  }
+ // end main
+//Styling the images.
+
+main img {
+  width: 100%;
+  height: auto;
+}
+
+//Styling the rows.
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 1rem 0;
+    padding: 0 8px;
+    //border: red solid 1px;
+}
+
+//Styling the columns.
+.column {
+    padding: 0 8px;
+    margin: 8px 0;
+    //border: blue solid 1px;
+}
+
+// Create the for loop.
+@for $i from 1 through 12 {
+    $w: calc($i /12) *100%;
+    .small-#{$i} {flex-basis: $w;}
+}
+
+.line {
+  border: 1px solid $pColor;
+  border-radius: 13px;   // slight rounded corners
+  padding: 1rem;        // optional: gives space inside the box
+}
+.fill{background-color: rgb(240, 240, 240);
+  border-radius: 20px; }
+
+
+
+
+.pWhite{color:black;}
+
+.adBtn{
+  display: inline-block;
+  background-color: rgb(66, 62, 62);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 20px;
+  font-weight: $normalWeight;
+  margin: 1rem $gutter;
+}
+
+
+
+
+
+
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+  background-color:rgb(240, 240, 240) ;
+} // end footer wrapper
+
+footer {
+  font-size: 0.85rem;
+  padding: 1rem $gutter;
+  color:black;
+  text-align: center;
+  line-height: $leading;
+  a {
+    color: $greyColor;
+  }
+} // end footer

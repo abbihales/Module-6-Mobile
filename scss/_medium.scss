@@ -1,0 +1,49 @@
+/* HEADER STUFF GOES HERE  */
+header {
+     grid-template-columns: 200px 1fr 44px;//Overrides the 44px we set aside for the hamburger menu.
+}header img {
+    width: 350px;
+    height: auto;
+}
+#headerWrapper {
+  background: #000000;
+background: rgb(240, 240, 240);
+}
+/* NAVIGATION STUFF GOES HERE  */
+#primaryNav button {
+    display: none;
+
+}
+
+#primaryNav ul, #primaryNav ul.open {
+    display: flex;
+    justify-content: flex-end;
+    width: auto; //Overrides width: 200px;
+    position: static; //Overrides position: absolute;
+    border: none;
+    box-shadow: none; 
+    background: transparent;
+    li a {
+        padding: .4rem 1rem;
+        color: black;
+    }
+    #primaryNav ul li a {
+        padding: 0.4rem 1rem;
+        color: #333333;  // dark text
+        text-decoration: none;
+        border-radius: 6px;   // soft rounded corners
+        transition: background 0.3s ease;  // smooth hover effect
+    }
+    
+    #primaryNav ul li a:hover {
+        background-color: rgba(0, 0, 0, 0.1);  // subtle box highlight
+        color: #000;  // optional: darken text slightly on hover
+    }
+    
+}// End of unordered list.
+
+// Create the for loop.
+@for $i from 1 through 12 {
+    $w: calc($i /12) *100%;
+    .medium-#{$i} {flex-basis: $w;}
+}
